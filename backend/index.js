@@ -141,6 +141,22 @@ app.get("/api/assignments/student/:id", async (req, res) => {
   }
 });
 
+// GET /api/assignments/instructor/:id — all assignments for courses taught by instructor
+app.get("/api/assignments/instructor/:id", async (req, res) => {
+  try {
+    const [rows] = await db.query(`
+      SELECT a.assignment_id, a.title, a.due_date, c.course_name
+      FROM assignment a
+      JOIN course c ON a.course_id = c.course_id
+      WHERE c.instructor_id = ?
+      ORDER BY a.due_date
+    `, [req.params.id]);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // POST /api/assignments — create assignment (instructor)
 app.post("/api/assignments", async (req, res) => {
   const { title, due_date, course_id } = req.body;
