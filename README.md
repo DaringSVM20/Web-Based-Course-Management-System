@@ -5,6 +5,15 @@ Instructors create courses and assignments and grade submissions. Students enrol
 
 Built as the CSS 2212 Database Systems Lab mini project at MIT Manipal (2026) by **Shlok Verma** and **Isha Sarvani Telikicherla**. The design follows Project 12 (Course Management System) in Silberschatz, *Database System Concepts*, Ch. 9.
 
+The UI is styled after MIT Manipal's Brightspace portal: orange for students and green for instructors.
+
+| Student | Instructor |
+|---------|------------|
+| ![Student courses](docs/screenshots/02-student-my-courses.jpg) | ![Instructor courses](docs/screenshots/06-instructor-my-courses.jpg) |
+| ![Student grades](docs/screenshots/05-student-grades.jpg) | ![Grade students](docs/screenshots/08-instructor-grade-students.jpg) |
+
+More screenshots are in [`docs/screenshots`](docs/screenshots).
+
 ---
 
 ## Tech Stack
@@ -18,6 +27,7 @@ Built as the CSS 2212 Database Systems Lab mini project at MIT Manipal (2026) by
 ## Features
 
 - **Role-based login** for students and instructors, each with its own dashboard
+- **Course cards** with cover images, course codes and term info, as on Brightspace
 - **Students:** browse courses, enroll, see assignments with status badges (Submitted / Pending / Overdue), submit work, and view grades, feedback and their average
 - **Instructors:** create courses and assignments, see all submissions for their courses, and grade them with marks and feedback (re-grading updates the existing grade)
 
@@ -42,7 +52,7 @@ Built as the CSS 2212 Database Systems Lab mini project at MIT Manipal (2026) by
 | `GetStudentGrades` | Lists a student's submissions with course, assignment and grade (multi-table JOIN + LEFT JOIN) |
 | `GetInstructorSubmissions` | Lists all submissions for an instructor's courses, ungraded first |
 
-## REST API (13 endpoints)
+## REST API (14 endpoints)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -54,6 +64,7 @@ Built as the CSS 2212 Database Systems Lab mini project at MIT Manipal (2026) by
 | POST | `/api/enroll` | Enroll a student (`EnrollStudent`) |
 | GET  | `/api/assignments/course/:id` | Assignments for a course |
 | GET  | `/api/assignments/student/:id` | A student's assignments, with submission status |
+| GET  | `/api/assignments/instructor/:id` | All assignments across an instructor's courses |
 | POST | `/api/assignments` | Create an assignment |
 | POST | `/api/submit` | Submit an assignment (`SubmitAssignment`) |
 | GET  | `/api/grades/student/:id` | A student's grades (`GetStudentGrades`) |
