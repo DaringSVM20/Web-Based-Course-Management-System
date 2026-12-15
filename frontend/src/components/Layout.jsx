@@ -1,6 +1,6 @@
 export default function Layout({ user, onLogout, navItems, activeTab, setActiveTab, children, accentColor = "indigo" }) {
   const avatarBg = {
-    indigo:  "bg-indigo-610",
+    indigo:  "bg-indigo-600",
     emerald: "bg-emerald-600",
     orange:  "bg-orange-500",
     green:   "bg-green-800",
