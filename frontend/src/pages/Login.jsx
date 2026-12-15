@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { api } from "../api";
 
+const ORANGE = "#E87722";
+
 export default function Login({ onLogin }) {
-  const [role, setRole]       = useState("student");
-  const [email, setEmail]     = useState("");
+  const [role, setRole]         = useState("student");
+  const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError]     = useState("");
-  const [loading, setLoading] = useState(false);
+  const [error, setError]       = useState("");
+  const [loading, setLoading]   = useState(false);
 
   const handleLogin = async () => {
     setError(""); setLoading(true);
@@ -20,7 +22,6 @@ export default function Login({ onLogin }) {
     }
   };
 
-  // Quick-fill for demo
   const demoFill = (r) => {
     setRole(r);
     setEmail(r === "student" ? "shlok@cms.edu" : "ramesh@cms.edu");
@@ -28,84 +29,157 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4"
-         style={{ backgroundImage: "radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.15) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(16,185,129,0.1) 0%, transparent 50%)" }}>
-      
-      <div className="w-full max-w-md">
-        {/* Logo / Title */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-600 mb-4 shadow-lg shadow-indigo-500/30">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
+    <div style={{
+      minHeight: "100vh", background: "#f0f0f0",
+      fontFamily: "'Segoe UI', Arial, sans-serif",
+      display: "flex", flexDirection: "column",
+    }}>
+      {/* Top white bar — mirrors dashboard TopNav */}
+      <div style={{
+        background: "#fff", borderBottom: "1px solid #ddd",
+        display: "flex", alignItems: "center",
+        padding: "0 32px", height: "68px",
+        boxShadow: "0 1px 4px rgba(0,0,0,0.08)"
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{
+            width: 44, height: 44, borderRadius: "50%", background: "#8B1A1A",
+            display: "flex", alignItems: "center", justifyContent: "center"
+          }}>
+            <span style={{ color: "#fff", fontSize: 15, fontWeight: 700 }}>M</span>
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">CourseMS</h1>
-          <p className="text-slate-400 mt-1 text-sm">Course Management System · MAHE</p>
+          <div style={{ width: 1, height: 36, background: "#ddd" }} />
+          <span style={{ fontSize: 20, fontWeight: 600, color: "#222" }}>MIT Manipal</span>
         </div>
+      </div>
 
-        {/* Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
-          {/* Role Toggle */}
-          <div className="flex bg-slate-800 rounded-xl p-1 mb-6">
-            {["student", "instructor"].map((r) => (
-              <button key={r} onClick={() => setRole(r)}
-                className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all duration-200 capitalize
-                  ${role === r ? "bg-indigo-600 text-white shadow-md" : "text-slate-400 hover:text-white"}`}>
-                {r}
-              </button>
-            ))}
+      {/* Orange accent bar — mirrors dashboard OrangeNav */}
+      <div style={{ background: ORANGE, height: "48px" }} />
+
+      {/* Page body */}
+      <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 16px" }}>
+        <div style={{ width: "100%", maxWidth: 460 }}>
+
+          {/* Header */}
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            <div style={{
+              width: 64, height: 64, borderRadius: 14, background: ORANGE,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              margin: "0 auto 16px", boxShadow: "0 4px 16px rgba(232,119,34,0.3)"
+            }}>
+              <svg width="32" height="32" fill="none" stroke="#fff" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h1 style={{ fontSize: 28, fontWeight: 700, color: "#1a1a1a", margin: 0 }}>CourseMS</h1>
+            <p style={{ color: "#777", fontSize: 15, marginTop: 6 }}>Course Management System · MAHE</p>
           </div>
 
-          {/* Fields */}
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">Email</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-                placeholder={role === "student" ? "shlok@cms.edu" : "ramesh@cms.edu"}
-                className="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
-                           placeholder:text-slate-600 transition-all" />
+          {/* Card */}
+          <div style={{
+            background: "#fff", border: "1px solid #ddd", borderRadius: 4,
+            padding: "32px 32px 28px", boxShadow: "0 2px 8px rgba(0,0,0,0.07)"
+          }}>
+            {/* Role toggle */}
+            <div style={{ display: "flex", background: "#f0f0f0", borderRadius: 4, padding: 3, marginBottom: 28 }}>
+              {["student", "instructor"].map(r => (
+                <button key={r} onClick={() => setRole(r)} style={{
+                  flex: 1, padding: "9px 0", borderRadius: 3,
+                  fontSize: 14, fontWeight: 600, border: "none", cursor: "pointer",
+                  textTransform: "capitalize", transition: "all 0.15s",
+                  background: role === r ? ORANGE : "transparent",
+                  color: role === r ? "#fff" : "#666",
+                  boxShadow: role === r ? "0 1px 4px rgba(232,119,34,0.35)" : "none",
+                }}>
+                  {r}
+                </button>
+              ))}
             </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">Password</label>
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)}
-                placeholder="••••••••"
-                onKeyDown={e => e.key === "Enter" && handleLogin()}
-                className="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm
-                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
-                           placeholder:text-slate-600 transition-all" />
+
+            {/* Fields */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <div>
+                <label style={{
+                  display: "block", fontSize: 12, fontWeight: 600, color: "#555",
+                  marginBottom: 7, textTransform: "uppercase", letterSpacing: "0.07em"
+                }}>Email</label>
+                <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+                  placeholder={role === "student" ? "shlok@cms.edu" : "ramesh@cms.edu"}
+                  style={{
+                    width: "100%", border: "1px solid #ccc", background: "#fafafa",
+                    color: "#1a1a1a", borderRadius: 3, padding: "11px 14px", fontSize: 14,
+                    outline: "none", boxSizing: "border-box", transition: "border-color 0.15s",
+                  }}
+                  onFocus={e => e.target.style.borderColor = ORANGE}
+                  onBlur={e => e.target.style.borderColor = "#ccc"}
+                />
+              </div>
+              <div>
+                <label style={{
+                  display: "block", fontSize: 12, fontWeight: 600, color: "#555",
+                  marginBottom: 7, textTransform: "uppercase", letterSpacing: "0.07em"
+                }}>Password</label>
+                <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  onKeyDown={e => e.key === "Enter" && handleLogin()}
+                  style={{
+                    width: "100%", border: "1px solid #ccc", background: "#fafafa",
+                    color: "#1a1a1a", borderRadius: 3, padding: "11px 14px", fontSize: 14,
+                    outline: "none", boxSizing: "border-box", transition: "border-color 0.15s",
+                  }}
+                  onFocus={e => e.target.style.borderColor = ORANGE}
+                  onBlur={e => e.target.style.borderColor = "#ccc"}
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div style={{
+                marginTop: 16, background: "#ffebee", border: "1px solid #ffcdd2",
+                color: "#c62828", fontSize: 13, borderRadius: 3, padding: "10px 14px"
+              }}>
+                {error}
+              </div>
+            )}
+
+            <button onClick={handleLogin} disabled={loading} style={{
+              marginTop: 24, width: "100%", background: loading ? "#cf6510" : ORANGE,
+              color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 0",
+              borderRadius: 3, border: "none", cursor: loading ? "not-allowed" : "pointer",
+              transition: "background 0.15s",
+            }}
+              onMouseOver={e => { if (!loading) e.target.style.background = "#cf6510"; }}
+              onMouseOut={e => { if (!loading) e.target.style.background = ORANGE; }}>
+              {loading ? "Signing in…" : "Sign In"}
+            </button>
+
+            {/* Demo shortcuts */}
+            <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid #eee" }}>
+              <p style={{ textAlign: "center", fontSize: 12, color: "#999", marginBottom: 12 }}>Demo quick-fill</p>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button onClick={() => demoFill("student")} style={{
+                  flex: 1, fontSize: 13, color: "#666", background: "#fff",
+                  border: "1px solid #ddd", borderRadius: 3, padding: "8px 0",
+                  cursor: "pointer", transition: "all 0.15s",
+                }}
+                  onMouseOver={e => { e.currentTarget.style.borderColor = ORANGE; e.currentTarget.style.color = ORANGE; }}
+                  onMouseOut={e => { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#666"; }}>
+                  Student Demo
+                </button>
+                <button onClick={() => demoFill("instructor")} style={{
+                  flex: 1, fontSize: 13, color: "#666", background: "#fff",
+                  border: "1px solid #ddd", borderRadius: 3, padding: "8px 0",
+                  cursor: "pointer", transition: "all 0.15s",
+                }}
+                  onMouseOver={e => { e.currentTarget.style.borderColor = "#1A6B3C"; e.currentTarget.style.color = "#1A6B3C"; }}
+                  onMouseOut={e => { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#666"; }}>
+                  Instructor Demo
+                </button>
+              </div>
             </div>
           </div>
 
-          {error && (
-            <div className="mt-4 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-xl px-4 py-3">
-              {error}
-            </div>
-          )}
-
-          <button onClick={handleLogin} disabled={loading}
-            className="mt-6 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl
-                       transition-all duration-200 shadow-lg shadow-indigo-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-
-          {/* Demo shortcuts */}
-          <div className="mt-6 pt-6 border-t border-slate-800">
-            <p className="text-center text-xs text-slate-500 mb-3">Demo quick-fill</p>
-            <div className="flex gap-2">
-              <button onClick={() => demoFill("student")}
-                className="flex-1 text-xs text-slate-400 hover:text-indigo-400 border border-slate-700 hover:border-indigo-500/50
-                           rounded-lg py-2 transition-all">
-                Student Demo
-              </button>
-              <button onClick={() => demoFill("instructor")}
-                className="flex-1 text-xs text-slate-400 hover:text-emerald-400 border border-slate-700 hover:border-emerald-500/50
-                           rounded-lg py-2 transition-all">
-                Instructor Demo
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
