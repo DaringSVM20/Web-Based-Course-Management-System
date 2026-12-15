@@ -1,6 +1,6 @@
 # Web-Based Course Management System
 
-A full-stack learning management system (LMS) built with **React, Node.js/Express and MySQL**.
+A full-stack learning management system (LMS) inspired from built with Brightspace Pulse portal built with **React, Node.js/Express and MySQL**.
 Instructors create courses and assignments and grade submissions. Students enroll in courses, submit assignments, and view their grades and feedback.
 
 Built as the CSS 2212 Database Systems Lab mini project at MIT Manipal (2026) by **Shlok Verma** and **Isha Sarvani Telikicherla**. The design follows Project 12 (Course Management System) in Silberschatz, *Database System Concepts*, Ch. 9.
